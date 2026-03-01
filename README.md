@@ -29,12 +29,12 @@ API RESTful développée sous Laravel 10/11 pour la gestion des tâches en entre
    Dupliquez le fichier **.env.example** et renommez-le en **.env.**
    Configurez votre connexion PostgreSQL :
 
-   # DB_CONNECTION=pgsql
-   # DB_HOST=127.0.0.1
-   # DB_PORT=5432
-   # DB_DATABASE=nom_de_votre_base
-   # DB_USERNAME=votre_utilisateur
-   # DB_PASSWORD=votre_mot_de_passe
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=nom_de_votre_base
+   DB_USERNAME=votre_utilisateur
+   DB_PASSWORD=votre_mot_de_passe
 
 4. **Générer la clé d'application :**
    `php artisan key:generate`
@@ -42,7 +42,7 @@ API RESTful développée sous Laravel 10/11 pour la gestion des tâches en entre
 5. **Lancer les Migrations et les Seeders (Génération de fausses données aléatoires) :**
    Les seeders génèrent 4 équipes, des membres (avec le mot de passe par défaut "password") et 20 tâches avec relations Many-to-Many
 
-  `php artisan migrate:fresh --seed`
+    `php artisan migrate:fresh --seed`
 
 
 6. **Lancer le serveur :**
@@ -66,13 +66,13 @@ Toutes les requêtes (sauf le login) nécessitent le Header HTTP suivant :
 
 2. Gestion des Tâches (Tasks)
 
-    | Méthode  Endpoint | Description | Paramètres / Payload (Body) |
-    |  :---      :---   |    :---     |         :---                |
-    | `GET /api/v1/tasks` | Lister les tâches (Paginé par 10) | **Filtres (URL) :** `?status=todo` <br> `?due_date=YYYY-MM-DD` <br> `?member=uuid_du_membre` |
+-  | Méthode  Endpoint | Description | Paramètres / Payload (Body) |
+-  |  :---      :---   |    :---     |         :---                |
+-  | `GET /api/v1/tasks` | Lister les tâches (Paginé par 10) | **Filtres (URL) :** `?status=todo` <br> `?due_date=YYYY-MM-DD` <br> `?member=uuid_du_membre` |
 
-    | `POST  /api/v1/tasks` | Créer une nouvelle tâche | **[MANAGER SEULEMENT]** | **JSON :** `title`, `description`, `due_date`, `status`, `assigned_to` (Tableau d'UUIDs) |
+-  | `POST  /api/v1/tasks` | Créer une nouvelle tâche | **[MANAGER SEULEMENT]** | **JSON :** `title`, `description`, `due_date`, `status`, `assigned_to` (Tableau d'UUIDs) |
 
-    | `DELETE /api/v1/tasks/{id}`| **[MANAGER SEULEMENT]** Supprimer une tâche | *Aucun* |
+- | `DELETE /api/v1/tasks/{id}`| **[MANAGER SEULEMENT]** Supprimer une tâche | *Aucun* |
 
 
 3. Exemple de Payload pour la création de tâche (`POST /api/v1/tasks`) :
@@ -93,10 +93,10 @@ Toutes les requêtes (sauf le login) nécessitent le Header HTTP suivant :
 1. Un fichier Postman ExowTasks_API_postman.json est inclus à la racine du projet. Importez-le dans votre Postman.
 
 2. Utilisez les Identifiants de test (générés par le seeder ) :
-    -Pour le login, cherchez un email dans votre base de données PostgreSQL (table members).
-    -Le mot de passe pour tous les utilisateurs seedés est : password
+- Pour le login, cherchez un email dans votre base de données PostgreSQL (table members).
+- Le mot de passe pour tous les utilisateurs seedés est : password
 
 3. Utilisez la route /login pour récupérer un Bearer Token :
-    -Utilisez ce token pour les tests : logout , active user, create task , filter task et deletetask
-    -Testez la restriction Manager en essayant de supprimer une tâche avec un utilisateur ayant le rôle    developer (Erreur 403 attendue), puis avec un manager
+- Utilisez ce token pour les tests : logout , active user, create task , filter task et deletetask
+- Testez la restriction Manager en essayant de supprimer une tâche avec un utilisateur ayant le rôle    developer (Erreur 403 attendue), puis avec un manager
     
