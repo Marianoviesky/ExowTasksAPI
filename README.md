@@ -40,7 +40,7 @@ API RESTful développée sous Laravel 10/11 pour la gestion des tâches en entre
    `php artisan key:generate`
 
 5. **Lancer les Migrations et les Seeders (Génération de fausses données aléatoires) :**
-   Les seeders génèrent 4 équipes, des membres (avec le mot de passe par défaut "password") et 20 tâches avec relations Many-to-Many .
+   Les seeders génèrent 4 équipes, des membres (avec le mot de passe par défaut "password") et 20 tâches avec relations Many-to-Many
 
   `php artisan migrate:fresh --seed`
 
