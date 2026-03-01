@@ -29,12 +29,12 @@ API RESTful développée sous Laravel 10/11 pour la gestion des tâches en entre
    Dupliquez le fichier **.env.example** et renommez-le en **.env.**
    Configurez votre connexion PostgreSQL :
 
-   DB_CONNECTION=pgsql
-   DB_HOST=127.0.0.1
-   DB_PORT=5432
-   DB_DATABASE=nom_de_votre_base
-   DB_USERNAME=votre_utilisateur
-   DB_PASSWORD=votre_mot_de_passe
+  - DB_CONNECTION=pgsql
+  - DB_HOST=127.0.0.1
+  - DB_PORT=5432
+  - DB_DATABASE=nom_de_votre_base
+  - DB_USERNAME=votre_utilisateur
+  - DB_PASSWORD=votre_mot_de_passe
 
 4. **Générer la clé d'application :**
    `php artisan key:generate`
@@ -58,21 +58,20 @@ Toutes les requêtes (sauf le login) nécessitent le Header HTTP suivant :
 
 1. Authentification
 
-    | Méthode  Endpoint | Description | Payload (Body) |
-    |  :---      :---   |    :---     |     :---       |
-    | `POST /api/v1/login` | Connexion et récupération du Token | `email`, `password` |
-    | `GET  /api/v1/me` | Récupérer les infos du membre connecté | *Aucun* |
-    | `POST /api/v1/logout` | Détruire le token actuel (Déconnexion) | *Aucun* |
+-   | Méthode  Endpoint | Description | Payload (Body) |
+-  `POST /api/v1/login` — Connexion et récupération du Token | `email`, `password` |
+-  `GET  /api/v1/me` — Récupérer les infos du membre connecté | *Aucun* |
+-  `POST /api/v1/logout` — Détruire le token actuel (Déconnexion) | *Aucun* |
 
 2. Gestion des Tâches (Tasks)
 
 -  | Méthode  Endpoint | Description | Paramètres / Payload (Body) |
--  |  :---      :---   |    :---     |         :---                |
--  | `GET /api/v1/tasks` | Lister les tâches (Paginé par 10) | **Filtres (URL) :** `?status=todo` <br> `?due_date=YYYY-MM-DD` <br> `?member=uuid_du_membre` |
 
--  | `POST  /api/v1/tasks` | Créer une nouvelle tâche | **[MANAGER SEULEMENT]** | **JSON :** `title`, `description`, `due_date`, `status`, `assigned_to` (Tableau d'UUIDs) |
+-  `GET /api/v1/tasks` — Lister les tâches (Paginé par 10) | **Filtres (URL) :** `?status=todo` <br> `?  due_date=YYYY-MM-DD` <br> `?member=uuid_du_membre` |
 
-- | `DELETE /api/v1/tasks/{id}`| **[MANAGER SEULEMENT]** Supprimer une tâche | *Aucun* |
+-  `POST  /api/v1/tasks` — Créer une nouvelle tâche | **[MANAGER SEULEMENT]** | **JSON :** `title`, `description`, `due_date`, `status`, `assigned_to` (Tableau d'UUIDs) |
+
+- `DELETE /api/v1/tasks/{id}`— **[MANAGER SEULEMENT]** Supprimer une tâche | *Aucun* |
 
 
 3. Exemple de Payload pour la création de tâche (`POST /api/v1/tasks`) :
